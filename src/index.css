@@ -1,0 +1,8 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100}
+@layer components{
+.card{@apply rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800}
+.btn{@apply rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:bg-slate-400}
+.input{@apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900}
+.grid3{@apply grid gap-4 sm:grid-cols-2 xl:grid-cols-3}
+}
