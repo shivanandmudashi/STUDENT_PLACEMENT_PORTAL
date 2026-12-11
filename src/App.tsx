@@ -3,6 +3,8 @@ import { NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import * as I from "lucide-react";
 import { useStore } from "./store";
+import {OfficerRounds} from './pages/OfficerRounds';
+import {OfficerApplications} from './pages/OfficerApplications';
 import {Officer} from './pages/Officer';
 import { Dashboard, Notifications } from "./pages/Home";
 import { Profile, Skills, Settings } from "./pages/Me";
@@ -21,7 +23,9 @@ const nav = [
   ["/offers", "My Offers", I.Gift, Offers],
   ["/notifications", "Notifications", I.Bell, Notifications],
   ["/settings", "Settings", I.Settings, Settings],
-  ['/officer','Officer Portal',I.Building2,Officer]
+  ['/officer','Officer Portal',I.Building2,Officer],
+  ['/officer-applications','Officer Applications',I.Users,OfficerApplications],
+  ['/officer-rounds','Officer Rounds',I.ListChecks,OfficerRounds]
 ] as const;
 export default function App() {
   const { dark, notes, alerts } = useStore();

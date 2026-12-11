@@ -25,3 +25,12 @@ export function save(k: "companies" | "jobOffers", row: any) {
   else list.push({ ...row, [id]: Math.max(0, ...list.map((x) => x[id])) + 1 });
   localStorage.setItem(k, JSON.stringify(list));
 }
+for(const k of ['driveRounds','evaluations'] as const){
+  try{const s=JSON.parse(localStorage.getItem(k)!);if(s)m[k].splice(0,Infinity,...s)}catch{/* keep sample data */}
+}
+export function upsert(k:'driveRounds'|'evaluations',row:any,keys:string[]){
+  const list:any[]=m[k];
+  const i=list.findIndex(x=>keys.every(key=>x[key]===row[key]));
+  if(i>=0)list[i]=row;else list.push(row);
+  localStorage.setItem(k,JSON.stringify(list));
+}
