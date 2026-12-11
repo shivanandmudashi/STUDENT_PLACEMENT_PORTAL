@@ -1,7 +1,27 @@
 // Swap these bodies for Flask API calls later.
-import * as m from './mock';
-export const getCompany=(id:number)=>m.companies.find(c=>c.Comp_id===id)!;
-export const getJob=(id:number)=>m.jobOffers.find(j=>j.Drive_id===id)!;
-export const getDept=(id:number)=>m.departments.find(d=>d.Dept_id===id)!;
-export const getRounds=(id:number)=>m.driveRounds.filter(r=>r.Drive_id===id);
-export * from './mock';
+import * as m from "./mock";
+export const getCompany = (id: number) =>
+  m.companies.find((c) => c.Comp_id === id)!;
+export const getJob = (id: number) =>
+  m.jobOffers.find((j) => j.Drive_id === id)!;
+export const getDept = (id: number) =>
+  m.departments.find((d) => d.Dept_id === id)!;
+export const getRounds = (id: number) =>
+  m.driveRounds.filter((r) => r.Drive_id === id);
+export * from "./mock";
+for (const k of ["companies", "jobOffers"] as const) {
+  try {
+    const s = JSON.parse(localStorage.getItem(k)!);
+    if (s) m[k].splice(0, Infinity, ...s);
+  } catch {
+    /* keep sample data */
+  }
+}
+export function save(k: "companies" | "jobOffers", row: any) {
+  const id = k === "companies" ? "Comp_id" : "Drive_id";
+  const list: any[] = m[k];
+  const i = list.findIndex((x) => x[id] === row[id]);
+  if (i >= 0) list[i] = row;
+  else list.push({ ...row, [id]: Math.max(0, ...list.map((x) => x[id])) + 1 });
+  localStorage.setItem(k, JSON.stringify(list));
+}

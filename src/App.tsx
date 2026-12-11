@@ -3,6 +3,7 @@ import { NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import * as I from "lucide-react";
 import { useStore } from "./store";
+import {Officer} from './pages/Officer';
 import { Dashboard, Notifications } from "./pages/Home";
 import { Profile, Skills, Settings } from "./pages/Me";
 import { Jobs, Eligibility, Drives } from "./pages/Jobs";
@@ -20,6 +21,7 @@ const nav = [
   ["/offers", "My Offers", I.Gift, Offers],
   ["/notifications", "Notifications", I.Bell, Notifications],
   ["/settings", "Settings", I.Settings, Settings],
+  ['/officer','Officer Portal',I.Building2,Officer]
 ] as const;
 export default function App() {
   const { dark, notes, alerts } = useStore();
@@ -52,7 +54,7 @@ export default function App() {
         Placement portal
       </header>
       <aside
-        className={`${menu ? "block" : "hidden"} side m-3 shrink-0 self-start rounded-3xl p-3 text-white md:sticky md:top-3 md:block md:max-h-[calc(100vh-1.5rem)] md:overflow-y-auto ${small ? "md:w-16" : "md:w-60"}`}
+        className={`${menu ? "block" : "hidden"} side m-3 shrink-0 self-start rounded-3xl p-3 text-white md:sticky md:top-3 md:block md:max-h-[calc(100vh-1.5rem)] md:overflow-y-auto ${small ? "md:w-16" : "md:w-64"}`}
       >
         <button
           className="mb-3 hidden p-2 md:block"
@@ -67,7 +69,7 @@ export default function App() {
             to={to}
             title={label}
             className={({ isActive }) =>
-              `flex items-center gap-3 rounded-lg p-2 text-sm ${isActive ? "bg-blue-600" : "hover:bg-white/10"}`
+              `flex items-center gap-3 rounded-full px-3 py-2 ${isActive?'bg-white/30 font-semibold':'hover:bg-white/15'}"}`
             }
           >
             <Icon size={18} />
