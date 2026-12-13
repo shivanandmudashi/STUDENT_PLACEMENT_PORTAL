@@ -7,7 +7,8 @@ import {OfficerRounds} from './pages/OfficerRounds';
 import {OfficerApplications} from './pages/OfficerApplications';
 import {Officer} from './pages/Officer';
 import { Dashboard, Notifications } from "./pages/Home";
-import { Profile, Skills, Settings } from "./pages/Me";
+import {Profile,Settings} from './pages/Me';
+import {Prepare} from './pages/Prepare';
 import {OfficerOffers} from './pages/OfficerOffers';
 import {OfficerStudents} from './pages/OfficerStudents';
 import { Jobs, Eligibility, Drives } from "./pages/Jobs";
@@ -15,7 +16,7 @@ import { Applications, Rounds, Evaluations, Offers } from "./pages/Track";
 const nav = [
   ["/", "Dashboard", I.LayoutDashboard, Dashboard],
   ["/profile", "My Profile", I.User, Profile],
-  ["/skills", "My Skills", I.Code, Skills],
+  ['/prepare','Preparation',I.BookOpen,Prepare],
   ["/jobs", "Available Jobs", I.Briefcase, Jobs],
   ["/eligibility", "Eligibility Checker", I.CheckCircle, Eligibility],
   ["/applications", "My Applications", I.FileText, Applications],
