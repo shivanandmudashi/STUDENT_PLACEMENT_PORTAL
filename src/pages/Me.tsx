@@ -1,7 +1,7 @@
 import { FormEvent, useState } from "react";
 import { useStore } from "../store";
+import { Page, Toggle } from "../components/ui";
 import * as db from "../data/service";
-import { Page } from "../components/ui";
 import { completion } from "./Home";
 export function Profile() {
   const { student, setStudent, skills } = useStore();
@@ -71,7 +71,9 @@ export function Profile() {
             </button>
           )}
         </div>
-      </form><Skills/></Page>
+      </form>
+      <Skills />
+    </Page>
   );
 }
 const category = (s: string) =>
@@ -138,8 +140,19 @@ export function Skills() {
   );
 }
 export function Settings() {
-  const { dark, setDark, alerts, setAlerts } = useStore();
+  const {
+    student,
+    skills,
+    mine,
+    dark,
+    setDark,
+    alerts,
+    setAlerts,
+    prefs,
+    setPrefs,
+  } = useStore();
   const [msg, setMsg] = useState("");
+  const [sure, setSure] = useState(false);
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
@@ -149,41 +162,106 @@ export function Settings() {
         : "New passwords do not match.",
     );
   };
+  const exportData = () => {
+    const url = URL.createObjectURL(
+      new Blob(
+        [JSON.stringify({ student, skills, applications: mine }, null, 2)],
+        { type: "application/json" },
+      ),
+    );
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${student.USN}-data.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
   return (
     <Page title="Settings">
-      <div className="card space-y-2">
-        <label className="block">
-          <input
-            type="checkbox"
-            checked={dark}
-            onChange={(e) => setDark(e.target.checked)}
-          />{" "}
-          Dark theme
-        </label>
-        <label className="block">
-          <input
-            type="checkbox"
-            checked={alerts}
-            onChange={(e) => setAlerts(e.target.checked)}
-          />{" "}
-          Show unread notification count
-        </label>
-      </div>
-      <form onSubmit={submit} className="card max-w-md space-y-2">
-        {["current", "new", "confirm"].map((n) => (
-          <input
-            key={n}
-            name={n}
-            type="password"
-            required
-            minLength={8}
-            className="input"
-            placeholder={`${n} password`}
-          />
-        ))}
-        <button className="btn">Change password</button>
-        <p className="text-sm">{msg}</p>
-      </form>
+      <section className="card divide-y divide-slate-300/50">
+        <h2 className="pb-2 text-2xl font-bold">Appearance</h2>
+        <Toggle
+          label="Dark theme"
+          hint="Easier on the eyes at night."
+          on={dark}
+          set={setDark}
+        />
+        <Toggle
+          label="Solid cards"
+          hint="Turns off the frosted glass effect for better readability."
+          on={prefs.solid}
+          set={(v) => setPrefs({ ...prefs, solid: v })}
+        />
+        <Toggle
+          label="Reduce motion"
+          hint="Removes animations and transitions."
+          on={prefs.calm}
+          set={(v) => setPrefs({ ...prefs, calm: v })}
+        />
+        <div className="flex flex-wrap items-center justify-between gap-3 py-2">
+          <span className="font-semibold">Text size</span>
+          <span className="flex gap-2">
+            {[
+              ["Small", 16],
+              ["Default", 18],
+              ["Large", 20],
+            ].map(([l, n]) => (
+              <button
+                key={l}
+                className="btn"
+                aria-pressed={prefs.size === n}
+                disabled={prefs.size === n}
+                onClick={() => setPrefs({ ...prefs, size: Number(n) })}
+              >
+                {l}
+              </button>
+            ))}
+          </span>
+        </div>
+      </section>
+      <section className="card">
+        <h2 className="pb-2 text-2xl font-bold">Notifications</h2>
+        <Toggle
+          label="Unread count"
+          hint="Show the number of unread notifications in the menu."
+          on={alerts}
+          set={setAlerts}
+        />
+      </section>
+      <section className="card space-y-3">
+        <h2 className="text-2xl font-bold">Your data</h2>
+        <p className="text-sm">Everything is saved in this browser only.</p>
+        <div className="flex flex-wrap gap-2">
+          <button className="btn" onClick={exportData}>
+            Export my data
+          </button>
+          {sure ? (
+            <>
+              <button
+                className="btn"
+                onClick={() => {
+                  localStorage.clear();
+                  location.assign("/");
+                }}
+              >
+                Yes, reset everything
+              </button>
+              <button className="btn" onClick={() => setSure(false)}>
+                Cancel
+              </button>
+            </>
+          ) : (
+            <button className="btn" onClick={() => setSure(true)}>
+              Reset demo data
+            </button>
+          )}
+        </div>
+        {sure && (
+          <p role="alert" className="text-sm">
+            This clears all saved changes and signs you out.
+          </p>
+        )}
+      </section>
+      
     </Page>
   );
 }

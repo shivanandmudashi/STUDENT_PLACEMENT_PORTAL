@@ -128,3 +128,33 @@ export const Select = ({
     ))}
   </select>
 );
+export const Toggle = ({
+  label,
+  hint,
+  on,
+  set,
+}: {
+  label: string;
+  hint?: string;
+  on: boolean;
+  set: (v: boolean) => void;
+}) => (
+  <div className="flex items-center justify-between gap-4 py-2">
+    <span>
+      <span className="block font-semibold">{label}</span>
+      {hint && <span className="block text-sm opacity-80">{hint}</span>}
+    </span>
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
+      onClick={() => set(!on)}
+      className={`relative h-8 w-14 shrink-0 rounded-full transition ${on ? "bg-gradient-to-r from-[#4588d9] to-[#7c21eb]" : "bg-slate-300 dark:bg-slate-600"}`}
+    >
+      <span
+        className={`absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-all ${on ? "left-7" : "left-1"}`}
+      />
+    </button>
+  </div>
+);

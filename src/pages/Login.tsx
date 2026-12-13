@@ -1,6 +1,7 @@
 import { FormEvent, useState } from "react";
 import { Link } from "react-router-dom";
 import { useStore } from "../store";
+import {Logo} from '../components/Logo';
 import { authenticate } from "../data/auth";
 export function Login({ role }: { role: "student" | "officer" }) {
   const { setSession } = useStore();

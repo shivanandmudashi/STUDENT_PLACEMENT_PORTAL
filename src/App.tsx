@@ -10,6 +10,7 @@ import { motion } from "framer-motion";
 import * as I from "lucide-react";
 import { useStore } from "./store";
 import { Login } from "./pages/Login";
+import { Logo, LogoMark } from "./components/Logo";
 import { Dashboard, Notifications } from "./pages/Home";
 import { Profile, Settings } from "./pages/Me";
 import { Prepare } from "./pages/Prepare";
@@ -40,13 +41,19 @@ const nav = [
   ["/officer-students", "Students", I.GraduationCap, OfficerStudents],
 ] as const;
 export default function App() {
-  const { dark, notes, alerts, session, setSession } = useStore();
+  const { dark, notes, alerts, session, setSession, prefs } = useStore();
   const [small, setSmall] = useState(false);
   const [menu, setMenu] = useState(false);
   const { pathname } = useLocation();
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
   }, [dark]);
+  useEffect(() => {
+    const h = document.documentElement;
+    h.classList.toggle("solid", prefs.solid);
+    h.classList.toggle("calm", prefs.calm);
+    h.style.fontSize = prefs.size + "px";
+  }, [prefs]);
   useEffect(() => setMenu(false), [pathname]);
   if (!session)
     return (
@@ -69,59 +76,64 @@ export default function App() {
   const unread = notes.filter((n) => !n.read).length;
   return (
     <div className="min-h-screen md:flex">
-      <header className="side m-3 flex items-center gap-3 rounded-3xl p-4 text-white md:hidden">
+      <header className="side sticky top-3 z-20 m-3 flex items-center gap-3 rounded-3xl p-4 text-white md:hidden">
         <button aria-label="Open menu" onClick={() => setMenu(!menu)}>
           <I.Menu />
         </button>
-        {officer ? "Officer portal" : "Placement portal"}
+        <Logo size={28} light />
       </header>
       <aside
-        className={`${menu ? "block" : "hidden"} side m-3 shrink-0 self-start rounded-3xl p-3 text-white md:sticky md:top-3 md:block md:max-h-[calc(100vh-1.5rem)] md:overflow-y-auto ${small ? "md:w-16" : "md:w-64"}`}
+        className={`${menu ? "flex" : "hidden"} side m-3 shrink-0 flex-col self-start rounded-3xl p-3 text-white md:sticky md:top-3 md:flex md:max-h-[calc(100vh-1.5rem)] ${small ? "md:w-16" : "md:w-64"}`}
       >
-        <button
-          className="mb-3 hidden p-2 md:block"
-          aria-label="Collapse sidebar"
-          onClick={() => setSmall(!small)}
-        >
-          <I.PanelLeft />
-        </button>
-        <p
-          className={`mb-2 px-3 text-sm font-semibold opacity-80 ${small ? "md:hidden" : ""}`}
-        >
-          {officer ? "Placement officer" : "Student"}
-        </p>
-        {items.map(([to, label, Icon]) => (
-          <NavLink
-            key={to}
-            to={to}
-            end
-            title={label}
-            className={({ isActive }) =>
-              `flex items-center gap-3 rounded-full px-3 py-2 ${isActive ? "bg-white/30 font-semibold" : "hover:bg-white/15"}`
-            }
+        <div className="mb-3 hidden shrink-0 px-2 py-1 md:block">
+          {small ? <LogoMark size={32} light /> : <Logo size={34} light />}
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          <button
+            className="mb-2 hidden p-2 md:block"
+            aria-label="Collapse sidebar"
+            onClick={() => setSmall(!small)}
           >
-            <Icon size={18} />
-            <span className={small ? "md:hidden" : ""}>
-              {label}
-              {to === "/notifications" &&
-                alerts &&
-                unread > 0 &&
-                ` (${unread})`}
-            </span>
-          </NavLink>
-        ))}
-        <button
-          className="flex items-center gap-3 p-2"
-          title="Logout"
-          onClick={() => setSession(null)}
-        >
-          <I.LogOut size={18} />
-          <span className={small ? "md:hidden" : ""}>Logout</span>
-        </button>
+            <I.PanelLeft />
+          </button>
+          <p
+            className={`mb-2 px-3 text-sm font-semibold opacity-80 ${small ? "md:hidden" : ""}`}
+          >
+            {officer ? "Placement officer" : "Student"}
+          </p>
+          {items.map(([to, label, Icon]) => (
+            <NavLink
+              key={to}
+              to={to}
+              end
+              title={label}
+              className={({ isActive }) =>
+                `flex items-center gap-3 rounded-full px-3 py-2 ${isActive ? "bg-white/30 font-semibold" : "hover:bg-white/15"}`
+              }
+            >
+              <Icon size={18} />
+              <span className={small ? "md:hidden" : ""}>
+                {label}
+                {to === "/notifications" &&
+                  alerts &&
+                  unread > 0 &&
+                  ` (${unread})`}
+              </span>
+            </NavLink>
+          ))}
+          <button
+            className="flex items-center gap-3 p-2"
+            title="Logout"
+            onClick={() => setSession(null)}
+          >
+            <I.LogOut size={18} />
+            <span className={small ? "md:hidden" : ""}>Logout</span>
+          </button>
+        </div>
       </aside>
       <motion.main
         key={pathname}
-        initial={{ opacity: 0 }}
+        initial={prefs.calm ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         className="min-w-0 flex-1 p-4 md:p-8"
       >
