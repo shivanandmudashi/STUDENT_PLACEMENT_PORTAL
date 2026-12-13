@@ -13,9 +13,10 @@ function useStoreValue(){
   const [notes,setNotes]=useSaved('notes',db.notifications);
   const [dark,setDark]=useSaved('dark',false);
   const [alerts,setAlerts]=useSaved('alerts',true);
+  const [session,setSession]=useSaved('session',null as {role:'student'|'officer';id:string}|null);
   const mine=apps.filter(a=>a.USN===student.USN);
   const apply=(Drive_id:number)=>setApps(p=>p.some(a=>a.Drive_id===Drive_id&&a.USN===student.USN)?p:[...p,{App_id:Math.max(...p.map(a=>a.App_id))+1,App_Date:'2026-12-10',Status:'Applied',USN:student.USN,Drive_id} as Application]);
-  return {student,setStudent,skills,setSkills,apps,setApps,mine,apply,notes,setNotes,dark,setDark,alerts,setAlerts};
+  return {student,setStudent,skills,setSkills,apps,setApps,mine,apply,notes,setNotes,dark,setDark,alerts,setAlerts,session,setSession};
 }
 const Ctx=createContext<ReturnType<typeof useStoreValue>>(null!);
 export const useStore=()=>useContext(Ctx);

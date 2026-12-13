@@ -136,3 +136,11 @@ export const offerLinks: T.OfferLink[] = [
   { Offer_ID: 501, App_id: 1001 },
   { Offer_ID: 502, App_id: 1005 },
 ];
+export const officers: T.PlacementOfficer[] = [
+  {
+    Officer_ID: 1,
+    Name: "Dr. Meera Rao",
+    Phone: "9800000001",
+    Email: "officer@example.edu",
+  },
+];
