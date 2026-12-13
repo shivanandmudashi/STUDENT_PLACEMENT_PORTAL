@@ -36,7 +36,7 @@ export function Dashboard() {
     ["Applications submitted", mine.length],
     ["Shortlisted", count("Shortlisted")],
     ["Completed interviews", done],
-    ["Offers received", db.offers.length],
+    ['Offers received',db.getOffersFor(mine.map(a=>a.App_id)).length],
   ];
   const chart = [
     ["Applied", "Applied"],

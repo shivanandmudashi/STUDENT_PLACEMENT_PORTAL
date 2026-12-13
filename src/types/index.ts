@@ -10,3 +10,5 @@ export interface DriveRound{Drive_id:number;Round_No:number;Round_Type:string;Ro
 export interface Evaluation{App_id:number;Drive_id:number;Round_No:number;Result:'Pending'|'Passed'|'Failed'}
 /** In the ER diagram only; not in the relational schema. */
 export interface Offer{Offer_ID:number;Offer_LPA:number;Offer_Date:string;Acceptance:'Accepted'|'Pending'|'Declined'}
+/** Proposed link, NOT in your schema: which application an offer belongs to. */
+export interface OfferLink{Offer_ID:number;App_id:number}

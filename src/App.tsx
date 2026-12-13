@@ -8,6 +8,8 @@ import {OfficerApplications} from './pages/OfficerApplications';
 import {Officer} from './pages/Officer';
 import { Dashboard, Notifications } from "./pages/Home";
 import { Profile, Skills, Settings } from "./pages/Me";
+import {OfficerOffers} from './pages/OfficerOffers';
+import {OfficerStudents} from './pages/OfficerStudents';
 import { Jobs, Eligibility, Drives } from "./pages/Jobs";
 import { Applications, Rounds, Evaluations, Offers } from "./pages/Track";
 const nav = [
@@ -25,7 +27,8 @@ const nav = [
   ["/settings", "Settings", I.Settings, Settings],
   ['/officer','Officer Portal',I.Building2,Officer],
   ['/officer-applications','Officer Applications',I.Users,OfficerApplications],
-  ['/officer-rounds','Officer Rounds',I.ListChecks,OfficerRounds]
+  ['/officer-rounds','Officer Rounds',I.ListChecks,OfficerRounds],
+  ['/officer-offers','Officer Offers',I.Gift,OfficerOffers],['/officer-students','Officer Students',I.GraduationCap,OfficerStudents]
 ] as const;
 export default function App() {
   const { dark, notes, alerts } = useStore();

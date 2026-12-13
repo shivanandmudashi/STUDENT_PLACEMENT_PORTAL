@@ -34,3 +34,8 @@ export function upsert(k:'driveRounds'|'evaluations',row:any,keys:string[]){
   if(i>=0)list[i]=row;else list.push(row);
   localStorage.setItem(k,JSON.stringify(list));
 }
+for(const k of ['offers','offerLinks','students'] as const){
+  try{const s=JSON.parse(localStorage.getItem(k)!);if(s)m[k].splice(0,Infinity,...s)}catch{/* keep sample data */}
+}
+export const getOffersFor=(appIds:number[])=>m.offers.filter(o=>appIds.includes(m.offerLinks.find(l=>l.Offer_ID===o.Offer_ID)?.App_id??-1));
+export const saveList=(k:'offers'|'offerLinks'|'students')=>localStorage.setItem(k,JSON.stringify(m[k]));
